@@ -1,15 +1,148 @@
----
-layout: default
-title: Home
----
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <title>Home</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jonathan Loos · Research Scientist</title>
+  <meta name="description" content="Jonathan Loos, research scientist working on LLM training, inference and evaluation. Formerly at DeepL, M.Sc. Data Science from RWTH Aachen.">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>{{ "Hello World!" | downcase }}</h1>
+<main>
+
+  <header class="intro">
+    <h1>Jonathan Loos</h1>
+    <p class="tagline">Research scientist · LLM training, inference and evaluation</p>
+    <ul class="links">
+      <li><a href="mailto:loos.jonathan.martin@gmail.com">Email</a></li>
+      <li><a href="https://github.com/BananaNosh">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/jonathan-loos-0a0a17153/">LinkedIn</a></li>
+      <li><a href="files/loos-cv.pdf">CV (PDF)</a></li>
+      <li><a href="files/loos-master-thesis.pdf">Master's thesis (PDF)</a></li>
+    </ul>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>
+      I build and evaluate language models. From 2024 to 2026 I was a research scientist at
+      <strong>DeepL</strong>, where I fine-tuned and shipped LLMs, brought tool calling into production
+      and built large-scale inference and data pipelines. Before that I studied Data Science at
+      RWTH Aachen and Cognitive Science in Osnabrück.
+    </p>
+    <p>
+      I like rebuilding things from scratch to understand them: a Glow normalizing flow for my
+      Master's thesis, a PyTorch-like framework with a CUDA backend for CMU's <em>Deep Learning
+      Systems</em> course. Language and its structure run through most of what I do, from a Latin
+      dependency parser to DeepL's glossaries. I'm based in Aachen, open to relocating, and
+      currently looking for research and research engineering roles.
+    </p>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <h3>Research Scientist, DeepL</h3>
+    <p class="meta">Cologne · Mar 2024 – Nov 2026 · promoted from Associate Research Scientist after six months</p>
+    <ul>
+      <li>Co-designed and released to production tool calling for unit and currency conversion, from
+        training data through evaluation to release.</li>
+      <li>Fine-tuned and shipped a large multilingual model with distributed training on GPU clusters.
+        It extended DeepL's glossary support to 5 further languages, roughly 50% more coverage.</li>
+      <li>Built large-scale LLM inference and synthetic data generation pipelines (vLLM), and
+        evaluation pipelines including LLM-as-a-judge.</li>
+    </ul>
+
+    <h3>Earlier</h3>
+    <p class="meta">Research assistant at Universität Osnabrück (data tooling for forced alignment) ·
+      Android and iOS game developer at Lotum (2015–2017)</p>
+  </section>
+
+  <section id="thesis">
+    <h2>Master's thesis</h2>
+    <h3><a href="files/loos-master-thesis.pdf">Unpaired Image-to-Image Translation with Normalizing Flows</a></h3>
+    <p class="meta">RWTH Aachen, Computer Vision group of Prof. Bastian Leibe · 2024 · grade 1.3</p>
+    <p>
+      Unpaired image translation (horse ↔ zebra, apple ↔ orange) is usually trained adversarially,
+      with GANs that are hard to train. Earlier flow-based work (AlignFlow) argued that a translation
+      between two intractable image distributions cannot be trained with maximum likelihood alone.
+      My method, <strong>CycleFlow</strong>, uses the fact that flows compose: a translation flow from
+      domain A to B, followed by a flow from B into a Gaussian latent space, is itself a normalizing
+      flow from A. That gives an exact likelihood for A and a purely maximum-likelihood training
+      objective, with cycle consistency built in through invertibility.
+    </p>
+    <p>
+      I implemented Glow from scratch in PyTorch Lightning, including backpropagation that rebuilds
+      activations from the invertible layers instead of storing them, and evaluated against CycleGAN
+      and AlignFlow on four datasets. CycleFlow works on a synthetic toy task and beats AlignFlow on
+      CelebA (32×32), but stays clearly behind CycleGAN. On apple2orange its best FID comes from
+      changing colour only. The main lesson: maximum likelihood here is pure distribution matching.
+      Any mapping that turns A into B is optimal, so nothing in the objective asks the output to keep
+      the content of the input. The architecture and initialisation were the only pressure towards
+      content-preserving translations.
+    </p>
+  </section>
+
+  <section id="projects">
+    <h2>Selected projects</h2>
+    <ul class="projects">
+      <li>
+        <h3>Needle: a deep learning framework from scratch</h3>
+        <p>Following CMU 10-714 <em>Deep Learning Systems</em>: autograd, neural network modules,
+          optimizers and data loading, on an NDArray backend with strides, views and broadcasting
+          in NumPy, C++ and CUDA.</p>
+        <p class="meta">Python, C++, CUDA · 2022 · code not public (course assignments)</p>
+      </li>
+      <li>
+        <h3><a href="https://github.com/BananaNosh/Septimanapp">Septimanapp</a></h3>
+        <p>Organisation app for the European Latin Week, where people of all ages speak Latin for a
+          week: schedule, registration and reminders. Android and iOS apps with a
+          <a href="https://github.com/BananaNosh/SeptimanappBackend">Go backend</a>, maintained since 2019.</p>
+        <p class="meta">Kotlin, Swift, Go ·
+          <a href="https://play.google.com/store/apps/details?id=com.nobodysapps.septimanapp">Google Play</a></p>
+      </li>
+      <li>
+        <h3><a href="https://github.com/BananaNosh/Hanabi">Hanabi</a></h3>
+        <p>Android implementation of the cooperative fireworks card game, with local play against
+          scripted AI opponents and online multiplayer over Firebase.</p>
+        <p class="meta">Kotlin, Java · since 2017</p>
+      </li>
+      <li>
+        <h3><a href="https://github.com/BananaNosh/py_ask_sdk_test">py_ask_sdk_test</a></h3>
+        <p>Testing framework for Alexa skills written with the Python Alexa Skills Kit SDK,
+          published on PyPI.</p>
+        <p class="meta">Python</p>
+      </li>
+      <li>
+        <h3>Village</h3>
+        <p>Windows version of the board game <em>Village</em>.</p>
+        <p class="meta">C++, Qt</p>
+      </li>
+    </ul>
+    <!-- Portfolio project (Modul I): enable once there is something to show.
+    <h3>Research project</h3>
+    <p>…</p>
+    -->
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <h3>M.Sc. Data Science, RWTH Aachen</h3>
+    <p class="meta">2020 – 2024 · grade 1.5 (German scale, 1.0 = best), top 16% of 140 graduates</p>
+    <h3>B.Sc. Cognitive Science, Universität Osnabrück</h3>
+    <p class="meta">2016 – 2019 · grade 1.0 with distinction · specialised in AI, neuroinformatics and
+      computational linguistics</p>
+    <p class="meta">Also: Erasmus year in computer science (computer vision, NLP) at Grenoble INP
+      (2018/19) · Latin and Ancient Greek at UC Davis (2022) · scholarship of the Studienstiftung des
+      deutschen Volkes (2020–2024)</p>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 Jonathan Loos · <a href="imprint.html">Imprint &amp; privacy</a></p>
+  <p>Septimanapp privacy policy: <a href="privacy-policy.html">English</a> ·
+    <a href="datenschutzerklaerung.html">Deutsch</a></p>
+</footer>
 </body>
 </html>
